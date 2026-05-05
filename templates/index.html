@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coursera - Студенти</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #0056D2; color: white; }
+        .btn { padding: 8px 12px; text-decoration: none; border-radius: 4px; color: white; }
+        .btn-add { background-color: #28a745; }
+        .btn-edit { background-color: #ffc107; color: black; }
+        .btn-delete { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+    <h2>Список Студентів (Coursera)</h2>
+    <a href="/add" class="btn btn-add">+ Додати нового студента</a>
+    
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Ім'я</th>
+            <th>Email</th>
+            <th>Дії</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>
+                <a href="/edit/{{ student.id }}" class="btn btn-edit">Редагувати</a>
+                <a href="/delete/{{ student.id }}" class="btn btn-delete" onclick="return confirm('Ви впевнені?');">Видалити</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
